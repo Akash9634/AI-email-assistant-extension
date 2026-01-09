@@ -83,6 +83,7 @@ function injectButton(){
     }
     finally{
       button.innerHTML = 'AI Reply';
+      button.disabled = false;
     }
   });
   toolbar.insertBefore(button, toolbar.firstChild);
