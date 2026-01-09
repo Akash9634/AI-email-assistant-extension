@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "Email Assistant Extension",
+  "version": "1.0.0",
+  "description": "AI powered email reply generator for Gmail.",
+  "permissions": ["storage", "activeTab"],
+  "host_permissions": ["http://localhost:8080/*","*://mail.google.com/*"],
+  "action": {
+    "default_title": "Email Writer Assistant"
+  },
+  "content_scripts": [
+    {
+      "js": ["content.js"],
+      "matches": ["*://mail.google.com/*"],
+      "run_at": "document_end",
+      "css":["content.css"]
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["icons/*"],
+      "matches": ["*://mail.google.com/*"]
+    }
+  ]
+}
